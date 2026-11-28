@@ -1,0 +1,388 @@
+{
+  "info": {
+    "_postman_id": "d107a0cb-08e6-4725-9360-65112fa3bb4d",
+    "name": "Assignment 14 social app",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49377799",
+    "_collection_link": "https://go.postman.co/collection/49377799-d107a0cb-08e6-4725-9360-65112fa3bb4d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "upload",
+      "item": [
+        {
+          "name": "upload one file",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "attachment",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/th.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/upload",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload one large file",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "attachment",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Windows Photo Viewer Wallpaper.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/upload/large",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "upload",
+                "large"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload files",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/th.jpg",
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Windows Photo Viewer Wallpaper.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/upload/files",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "upload",
+                "files"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get upload file download or not",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local_url}}/upload/social_media_app/attachments/6678c020-4690-4ac6-bc84-4b06da930ef8/one.png?download=true",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "upload",
+                "social_media_app",
+                "attachments",
+                "6678c020-4690-4ac6-bc84-4b06da930ef8",
+                "one.png"
+              ],
+              "query": [
+                {
+                  "key": "download",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create pre signed url",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fileName\" : \"three.png\",\r\n    \"contentType\" : \"png\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/create-pre-signed-url",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "create-pre-signed-url"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete uploaded file",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/upload?key=social_media_app/attachments/90be8513-8c37-4d1c-a277-36113ed73d27__one.png",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "upload"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "social_media_app/attachments/90be8513-8c37-4d1c-a277-36113ed73d27__one.png"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete uploaded files",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"keys\" : [\"social_media_app/attachments/ee2cb681-3fcf-440d-bb7f-09c50c7d3d15/three.png\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/upload/all",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "upload",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "sign up user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fName\" : \"mohab\",\r\n    \"lName\" : \"magdy\",\r\n    \"phone\" : \"01285192056\",\r\n    \"email\" : \"mohabmagdy425@gmail.com\",\r\n    \"password\" : \"Moh1234578\",\r\n    \"cPassword\" : \"Moh1234578\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/signup",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "confirm email",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\" : \"mohabmagdy425@gmail.com\",\r\n    \"otp\" : \"661426\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/confirm-email",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "confirm-email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sign in user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let response = pm.response.json();\r\npm.environment.set(\"access_token\", response.data.access_token);\r\npm.environment.set(\"refresh_token\", response.data.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n    \"email\" : \"mohabmagdy425@gmail.com\",\r\n    \"password\" : \"Moh1234578\"\r\n  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/signin",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "test",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/test",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "test"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "get profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fName\" : \"mohab\",\r\n    \"lName\" : \"magdy\",\r\n    \"phone\" : \"01285192056\",\r\n    \"email\" : \"magdymohab348@gmail.com\",\r\n    \"password\" : \"Moh1234578\",\r\n    \"cPassword\" : \"Moh1234578\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/user/profile",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "user",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
